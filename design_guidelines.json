@@ -1,0 +1,118 @@
+{
+  "identity": {
+    "persona": "E1: The Anti-AI Designer",
+    "philosophy": "Fusion over Imitation. Emotion First. Content is King. Zoom In. Negative Space. Contrast.",
+    "anti_patterns": [
+      "Purple/Teal primary buttons (use Orange/Red for POS)",
+      "Inter everywhere (use Manrope for headings)",
+      "Center-Everything (use asymmetrical grids)",
+      "Gradient Overload (use solid colors + texture)"
+    ]
+  },
+  "typography": {
+    "instructions": "Import fonts in index.css: @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');",
+    "font_family": {
+      "heading": "Manrope, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "usage": {
+      "headings": "font-heading font-bold tracking-tight text-slate-900 dark:text-slate-50",
+      "subheadings": "font-heading font-semibold text-slate-700 dark:text-slate-300",
+      "body": "font-body text-slate-600 dark:text-slate-400",
+      "price": "font-heading font-bold text-primary text-lg"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#F97316",
+        "foreground": "#FFFFFF",
+        "hover": "#EA580C"
+      },
+      "secondary": {
+        "DEFAULT": "#0F172A",
+        "foreground": "#FFFFFF"
+      },
+      "background": {
+        "light": "#F8FAFC",
+        "dark": "#0F172A"
+      },
+      "surface": {
+        "light": "#FFFFFF",
+        "dark": "#1E293B"
+      },
+      "success": "#10B981",
+      "danger": "#EF4444",
+      "warning": "#F59E0B"
+    },
+    "theme_strategy": "Light mode default (high clarity for POS). Dark mode toggle available.",
+    "rules": "Use Primary Orange for Main Actions (Pay, Order, Save). Use Slate-900 for Navigation. Never use pure black/white for large surfaces."
+  },
+  "layout_strategies": {
+    "POS_Interface": {
+      "type": "Bento Grid",
+      "structure": "Sidebar (Categories) + Main Grid (Products) + Right Panel (Cart)",
+      "product_card": "Aspect Square. Large Image (top 60%) + Bold Text (bottom). No visible buttons until hover/active or use large '+' button for touch.",
+      "touch_targets": "Minimum 48px height for all interactive elements."
+    },
+    "Dashboard": {
+      "type": "High Density Grid",
+      "structure": "Sidebar (Nav) + Main Content (Widgets)",
+      "widgets": "Cardless or subtle border (border-slate-200). White bg. Clear hierarchy."
+    },
+    "Mobile": {
+      "structure": "Stack layout. Bottom Navigation Bar for POS/Orders/Settings. Sticky Cart Summary at bottom."
+    }
+  },
+  "components": {
+    "buttons": {
+      "default": "h-10 px-4 py-2 rounded-md font-medium transition-all active:scale-95",
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-md hover:shadow-lg",
+      "pos_action": "h-14 text-lg font-bold uppercase tracking-wide rounded-xl shadow-orange-500/20"
+    },
+    "cards": {
+      "menu_item": "rounded-xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-all bg-white dark:bg-slate-800",
+      "dashboard_stat": "p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700"
+    },
+    "inputs": {
+      "style": "h-12 rounded-lg border-slate-200 bg-slate-50 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+    }
+  },
+  "assets": {
+    "image_urls": {
+      "menu_nasi_goreng": "https://images.unsplash.com/photo-1700323449261-5332ce054718?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "menu_burger": "https://images.unsplash.com/photo-1770404645621-9828d9b07f2a?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "menu_coffee": "https://images.unsplash.com/photo-1630040995437-80b01c5dd52d?crop=entropy&cs=srgb&fm=jpg&q=85"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "preferred": ["Utensils", "Coffee", "LayoutGrid", "Receipt", "Users", "Settings", "LogOut", "Moon", "Sun", "ChefHat"]
+    }
+  },
+  "visual_enhancers": {
+    "shadows": "Use 'shadow-sm' for lists, 'shadow-xl' for floating cart/modals.",
+    "borders": "1px solid slate-200 (light) or slate-700 (dark).",
+    "motion": "Use framer-motion for page transitions and cart updates. 'layout' prop for smooth list reordering."
+  },
+  "accessibility": {
+    "contrast": "Ensure text is slate-900 on white, or white on slate-900. Orange text only on white/dark bg, never on orange bg.",
+    "touch": "All POS buttons must be at least 48x48px.",
+    "testing": "All interactive elements must have data-testid attributes (e.g., 'pos-add-to-cart-btn')."
+  },
+  "universal_guidelines": [
+    "Do not use gradients for main backgrounds.",
+    "Use Manrope for all Headings.",
+    "Use Inter for body text and numbers.",
+    "Ensure 'Rupiah' (IDR) formatting is correct (e.g., Rp 15.000).",
+    "Bilingual support means UI strings should be variable-based or easily switchable.",
+    "Light Mode is Default. Dark Mode is for low-light environments."
+  ],
+  "instructions_to_main_agent": [
+    "1. Update index.css with font imports.",
+    "2. Configure tailwind.config.js to extend font families (heading: Manrope, body: Inter) and colors (primary: Orange-500).",
+    "3. Build the 'Menu Management' and 'POS Interface' first as they are core.",
+    "4. Use standard Shadcn components but override styles to match the 'E1' persona (rounded-xl, generous padding).",
+    "5. Ensure the layout is responsive: Desktop = Sidebar + Grid; Mobile = Bottom Nav + Stack."
+  ]
+}
