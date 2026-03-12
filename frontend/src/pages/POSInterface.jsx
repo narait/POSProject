@@ -515,6 +515,7 @@ function CartPanel({
               <button
                 onClick={() => setShowPayment(true)}
                 data-testid="pay-now-btn"
+                style={{ position: 'relative', zIndex: 10 }}
                 className="w-full h-14 bg-primary hover:bg-orange-600 text-white font-bold text-lg rounded-xl transition-all active:scale-[0.98] shadow-lg shadow-primary/30 flex items-center justify-center gap-2"
               >
                 {t('payNow')}
@@ -561,6 +562,7 @@ function CartPanel({
                   onClick={handleOrder}
                   disabled={ordering}
                   data-testid="confirm-payment-btn"
+                  style={{ position: 'relative', zIndex: 10 }}
                   className="flex-1 h-12 bg-primary hover:bg-orange-600 text-white font-bold rounded-xl transition-all active:scale-[0.98] shadow-md shadow-primary/30 disabled:opacity-60"
                 >
                   {ordering ? '...' : t('confirmPayment')}

@@ -102,28 +102,18 @@ export default function Dashboard() {
 
       {/* Stat cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <StatCard
-          icon={TrendingUp}
-          label={t('todayRevenue')}
-          value={formatIDR(stats?.today_revenue || 0)}
-          color="text-primary"
-        />
-        <StatCard
-          icon={ShoppingBag}
-          label={t('todayOrders')}
-          value={stats?.today_orders || 0}
-        />
-        <StatCard
-          icon={Receipt}
-          label={t('avgOrder')}
-          value={formatIDR(stats?.avg_order_value || 0)}
-        />
-        <StatCard
-          icon={Clock}
-          label={t('pendingOrders')}
-          value={stats?.pending_orders || 0}
-          color={stats?.pending_orders > 0 ? 'text-amber-600' : undefined}
-        />
+        <div data-testid="stat-revenue">
+          <StatCard icon={TrendingUp} label={t('todayRevenue')} value={formatIDR(stats?.today_revenue || 0)} color="text-primary" />
+        </div>
+        <div data-testid="stat-orders">
+          <StatCard icon={ShoppingBag} label={t('todayOrders')} value={stats?.today_orders || 0} />
+        </div>
+        <div data-testid="stat-avg">
+          <StatCard icon={Receipt} label={t('avgOrder')} value={formatIDR(stats?.avg_order_value || 0)} />
+        </div>
+        <div data-testid="stat-pending">
+          <StatCard icon={Clock} label={t('pendingOrders')} value={stats?.pending_orders || 0} color={stats?.pending_orders > 0 ? 'text-amber-600' : undefined} />
+        </div>
       </div>
 
       {/* Charts row */}
